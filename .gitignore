@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtuella Python-miljöer
+.venv/
+venv/
+
+# Tillfälliga filer
+*.tmp
+*.log
+
+# Lokala miljövariabler och hemligheter
+.env
+.env.*
+
+# GIS-data
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+*.tif
+*.tiff
+*.shp
+*.shx
+*.dbf
+
+# QGIS säkerhetskopior
+*.qgz~
+*.qgs~

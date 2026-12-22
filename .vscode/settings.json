@@ -1,0 +1,11 @@
+{
+    "python.defaultInterpreterPath": "C:/OSGeo4W/apps/Python312/python.exe",
+
+    "python.analysis.extraPaths": [
+        "C:/OSGeo4W/apps/qgis-ltr/python",
+        "C:/OSGeo4W/apps/qgis-ltr/python/plugins"
+    ],
+
+    "python.analysis.typeCheckingMode": "basic",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
+}
