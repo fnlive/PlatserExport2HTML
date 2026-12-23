@@ -34,9 +34,9 @@ BAKGRUNDER = [
 # Inställningar
 # ============================================================
 
-VERSION = "6.2"
+VERSION = "6.3"
 
-GENERERA_KARTBILDER = False  # Sätt False om du inte vill generera kartbilder
+GENERERA_KARTBILDER = True  # Sätt False om du inte vill generera kartbilder
 
 
 # ============================================================
