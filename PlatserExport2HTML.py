@@ -1106,7 +1106,7 @@ function visaBild(
 
 
         # ====================================================
-        # Avsluta HTML
+        # Sidfot med tidsstämpel och versioner på QGIS och pyqgis-skript
         # ====================================================
         f.write(
             '<div class="meta">'
@@ -1120,6 +1120,9 @@ function visaBild(
             '</div>\n'
         )
 
+        # ====================================================
+        # Avsluta HTML
+        # ====================================================
         f.write("""
 </body>
 </html>
