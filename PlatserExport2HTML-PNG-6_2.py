@@ -30,7 +30,8 @@ BAKGRUNDER = [
 
 VERSION = "6.2"
 
-GENERERA_KARTBILDER = False
+GENERERA_KARTBILDER = True  # Sätt False om du inte vill generera kartbilder
+
 
 # ============================================================
 # Fastighetsfält
