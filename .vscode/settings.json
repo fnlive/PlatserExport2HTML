@@ -5,7 +5,7 @@
         "C:/OSGeo4W/apps/qgis-ltr/python",
         "C:/OSGeo4W/apps/qgis-ltr/python/plugins"
     ],
-
+    "python.analysis.stubPath": "typings",
     "python.analysis.typeCheckingMode": "basic",
     "python-envs.defaultEnvManager": "ms-python.python:system"
 }
