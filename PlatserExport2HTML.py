@@ -1108,6 +1108,13 @@ function visaBild(
         # ====================================================
         # Sidfot med tidsstämpel och versioner på QGIS och pyqgis-skript
         # ====================================================
+        script_path = globals().get("__file__")
+
+        if script_path:
+            script_name = Path(script_path).name
+        else:
+            script_name = "Okänt skript"
+            
         f.write(
             '<div class="meta">'
             f'Exporterad '
@@ -1115,7 +1122,7 @@ function visaBild(
             '<br>'
             f'QGIS-version: {escape(qgis_version)}'
             '<br>'
-            f'{Path(__file__).stem}-version: {escape(VERSION)}'
+            f'{script_name}-version: {escape(VERSION)}'
             '<br>'
             '</div>\n'
         )
