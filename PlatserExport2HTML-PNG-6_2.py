@@ -28,6 +28,8 @@ BAKGRUNDER = [
 # Inställningar
 # ============================================================
 
+VERSION = "6.2"
+
 GENERERA_KARTBILDER = False
 
 # ============================================================
@@ -872,6 +874,8 @@ function visaBild(
             '<div class="meta">'
             f'Exporterad '
             f'{timestamp:%Y-%m-%d %H:%M:%S}'
+            '<br>'
+            f'Version: {escape(VERSION)}'
             '<br>'
             'Antal platser: '
             f'{len(features)}'
