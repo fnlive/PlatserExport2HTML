@@ -11,7 +11,13 @@ from qgis.core import (
     NULL,
 )
 from qgis.PyQt.QtWidgets import QFileDialog, QApplication
+#from PyQt5.QtWidgets import QFileDialog, QApplication
 
+# Hämta aktuellt QGIS-projekt
+project = QgsProject.instance()
+
+if project is None:
+    raise RuntimeError("Kunde inte hämta QGIS-projektet.")
 
 BAKGRUNDER = [
     ("Fastighet2024", "Fastighet 2024", "Fastighet 2024"),
@@ -30,7 +36,7 @@ BAKGRUNDER = [
 
 VERSION = "6.2"
 
-GENERERA_KARTBILDER = True  # Sätt False om du inte vill generera kartbilder
+GENERERA_KARTBILDER = False  # Sätt False om du inte vill generera kartbilder
 
 
 # ============================================================
@@ -426,10 +432,7 @@ def skapa_bynamn(bylittera, by_mapping):
 # Hämta och validera lagret Platser
 # ============================================================
 
-lager_lista = (
-    QgsProject.instance()
-    .mapLayersByName("Platser")
-)
+lager_lista = project.mapLayersByName("Platser")
 
 if not lager_lista:
     raise RuntimeError(
@@ -481,8 +484,7 @@ if layer.crs().authid() != "EPSG:3006":
 # ============================================================
 
 bylager_lista = (
-    QgsProject.instance()
-    .mapLayersByName(
+    project.mapLayersByName(
         "littera-by-färg-mappning"
     )
 )
@@ -600,11 +602,12 @@ byar = sorted(
 # Hämta och validera layout
 # ============================================================
 
-layout = (
-    QgsProject.instance()
-    .layoutManager()
-    .layoutByName("Platskarta")
-)
+layout_manager = project.layoutManager()
+
+if layout_manager is None:
+    raise RuntimeError("Kunde inte hämta QGIS layouthanterare.")
+
+layout = layout_manager.layoutByName("Platskarta")
 
 if layout is None:
 
@@ -630,10 +633,7 @@ exporter = QgsLayoutExporter(layout)
 # Hämta kartbakgrundernas grupper
 # ============================================================
 
-rot = (
-    QgsProject.instance()
-    .layerTreeRoot()
-)
+rot = project.layerTreeRoot()
 
 grupper = hamta_bakgrundsgrupper(
     rot,
