@@ -1,8 +1,10 @@
 import os
 from datetime import datetime
 from html import escape
+from pathlib import Path
 
 from qgis.core import (
+    Qgis, 
     QgsProject,
     QgsRectangle,
     QgsLayoutExporter,
@@ -16,9 +18,19 @@ from qgis.PyQt.QtWidgets import QFileDialog, QApplication
 # Hämta aktuellt QGIS-projekt
 project = QgsProject.instance()
 
+qgis_version = Qgis.QGIS_VERSION
+
+
 if project is None:
     raise RuntimeError("Kunde inte hämta QGIS-projektet.")
 
+project_name = project.baseName()
+
+beskrivning = (
+    f'Denna sida innehåller export av platser från QGIS-projektet "{project_name}", '
+    "inklusive fastighetsbeteckningar, koordinater och kartbilder. "
+    "Syftet med exporten är att granska platserna, dess koordinater och fastighetsbeteckningar."
+)
 BAKGRUNDER = [
     ("Fastighet2024", "Fastighet 2024", "Fastighet 2024"),
     ("Ekonomisk1962", "Ekonomisk karta 1962", "Ekonomisk 1962"),
@@ -36,7 +48,7 @@ BAKGRUNDER = [
 
 VERSION = "6.3"
 
-GENERERA_KARTBILDER = True  # Sätt False om du inte vill generera kartbilder
+GENERERA_KARTBILDER = False  # Sätt False om du inte vill generera kartbilder
 
 
 # ============================================================
@@ -690,6 +702,12 @@ body {
     text-decoration: underline;
 }
 
+.beskrivning {
+    margin-top: 12px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
 .meta {
     margin-top: 20px;
     margin-bottom: 25px;
@@ -868,15 +886,19 @@ function visaBild(
         # ====================================================
 
         f.write(
-            '<h1>Platser</h1>\n'
+            '<h1>Platser i Fotskäl</h1>\n'
+        )
+
+        f.write(
+           '<div class="beskrivning">'
+            f'<p>{escape(beskrivning)}</p>'
+            '</div>\n'
         )
 
         f.write(
             '<div class="meta">'
             f'Exporterad '
             f'{timestamp:%Y-%m-%d %H:%M:%S}'
-            '<br>'
-            f'Version: {escape(VERSION)}'
             '<br>'
             'Antal platser: '
             f'{len(features)}'
@@ -1086,6 +1108,17 @@ function visaBild(
         # ====================================================
         # Avsluta HTML
         # ====================================================
+        f.write(
+            '<div class="meta">'
+            f'Exporterad '
+            f'{timestamp:%Y-%m-%d %H:%M:%S}'
+            '<br>'
+            f'QGIS-version: {escape(qgis_version)}'
+            '<br>'
+            f'{Path(__file__).stem}-version: {escape(VERSION)}'
+            '<br>'
+            '</div>\n'
+        )
 
         f.write("""
 </body>
