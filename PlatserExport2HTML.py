@@ -1,6 +1,9 @@
+import subprocess
+from pathlib import Path
 import os
 from datetime import datetime
 from html import escape
+import shutil
 from pathlib import Path
 
 from qgis.core import (
@@ -14,6 +17,16 @@ from qgis.core import (
 )
 from qgis.PyQt.QtWidgets import QFileDialog, QApplication
 #from PyQt5.QtWidgets import QFileDialog, QApplication
+
+# ============================================================
+# Inställningar
+# ============================================================
+
+GENERERA_KARTBILDER = True  # Sätt False om du inte vill generera kartbilder
+
+# ============================================================
+# Kontrollera QGIS-projekt och lager
+# ============================================================
 
 # Hämta aktuellt QGIS-projekt
 project = QgsProject.instance()
@@ -43,12 +56,56 @@ BAKGRUNDER = [
 ]
 
 # ============================================================
-# Inställningar
+# Get version of the script
 # ============================================================
+def get_git_version():
+    """Hämtar versionsinformation från Git."""
 
-VERSION = "6.3"
+    script_path = globals().get("__file__")
 
-GENERERA_KARTBILDER = False  # Sätt False om du inte vill generera kartbilder
+    if not script_path:
+        return "Okänd version"
+
+    script_dir = Path(script_path).resolve().parent
+
+    # Hitta Git, med reservsökväg för Windows
+    git_exe = shutil.which("git")
+
+    if not git_exe:
+        git_exe = r"C:\Program Files\Git\cmd\git.exe"
+
+    try:
+        result = subprocess.run(
+            [
+                git_exe,
+                "describe",
+                "--tags",
+                "--dirty",
+                "--always"
+            ],
+            cwd=script_dir,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10
+        )
+
+        return result.stdout.strip() or "Okänd version"
+
+    except (
+        subprocess.CalledProcessError,
+        FileNotFoundError,
+        OSError,
+        subprocess.TimeoutExpired
+    ) as e:
+
+        print(f"Fel vid hämtning av Git-version: {e}")
+        return "Okänd version"
+
+
+VERSION = get_git_version()
+
+print(f"PyQGIS-skriptets version: {VERSION}")    
 
 
 # ============================================================
